@@ -61,7 +61,7 @@ $(KEXT_PLIST): Info.plist
 	cp -f $< $@
 
 $(TEST_BIN): tests/AcMemVfsTest.cpp src/AcMemVfsTree.hpp | $(BUILD_DIR)
-	$(CXX) -std=c++17 -Wall -Wextra -Werror -Isrc $< -o $@
+	$(CXX) -std=c++17 -Wall -Wextra -Werror $(TEST_CXXFLAGS) -Isrc $< -o $@
 
 test: $(TEST_BIN)
 	./$(TEST_BIN)
